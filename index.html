@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grown-Ish — 18th & 19th Street Birthday Bash</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Anton (Street Sign Display), Space Grotesk (Headings), Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#090A0F',
+            navyBase: '#0F1E3D',
+            navyCard: '#132447',
+            streetYellow: '#FFD60A',
+            hotMagenta: '#FF2A85',
+            cyanPop: '#00E5FF',
+            neonPurple: '#9D4EDD',
+          },
+          fontFamily: {
+            street: ['Anton', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'neon-yellow': '0 0 20px rgba(255, 214, 10, 0.35)',
+            'neon-pink': '0 0 22px rgba(255, 42, 133, 0.35)',
+            'neon-cyan': '0 0 22px rgba(0, 229, 255, 0.35)',
+            'neon-blue': '0 0 24px rgba(59, 130, 246, 0.55)',
+            'neon-red': '0 0 24px rgba(239, 68, 68, 0.55)',
+            'neon-purple': '0 0 22px rgba(157, 78, 221, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #090A0F;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Urban Subtle Grid & Radial Glow Background */
+    .urban-bg {
+      background-color: #090A0F;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(15, 30, 61, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 85% 35%, rgba(157, 78, 221, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 20% 80%, rgba(0, 229, 255, 0.1) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* Crosswalk Divider Stripes */
+    .crosswalk-stripes {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.88) 0px,
+        rgba(255, 255, 255, 0.88) 28px,
+        transparent 28px,
+        transparent 56px
+      );
+      height: 14px;
+      opacity: 0.16;
+    }
+
+    /* Caution Tape Accent */
+    .caution-tape {
+      background: repeating-linear-gradient(
+        -45deg,
+        #FFD60A,
+        #FFD60A 12px,
+        #090A0F 12px,
+        #090A0F 24px
+      );
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(15, 30, 61, 0.72), rgba(9, 10, 15, 0.88));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Street Sign Arrows */
+    .sign-left {
+      clip-path: polygon(16px 0%, 100% 0%, 100% 100%, 16px 100%, 0% 50%);
+    }
+    .sign-right {
+      clip-path: polygon(0% 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 0% 100%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090A0F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E3A8A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00E5FF;
+    }
+  </style>
+</head>
+<body class="urban-bg font-sans antialiased selection:bg-streetYellow selection:text-midnight">
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="glass-card border-streetYellow/60 px-4 py-3 rounded-xl shadow-neon-yellow flex items-center gap-3 max-w-sm">
+      <span id="toast-icon" class="text-streetYellow text-lg"><i class="fa-solid fa-circle-check"></i></span>
+      <p id="toast-msg" class="text-sm font-medium text-white">Action completed!</p>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <nav class="sticky top-0 z-40 bg-midnight/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="px-2 py-0.5 rounded bg-streetYellow text-midnight font-street tracking-wider text-sm">18TH &times; 19TH</span>
+        <span class="font-display font-bold text-sm sm:text-base tracking-tight text-white group-hover:text-cyanPop transition">GROWN-ISH</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#details" class="hover:text-streetYellow transition">Event Details</a>
+        <a href="#zones" class="hover:text-cyanPop transition">18th vs 19th St</a>
+        <a href="#photodump" class="hover:text-streetYellow transition">Live Dump</a>
+        <a href="#rsvp" class="hover:text-hotMagenta transition">RSVP &amp; Guest Wall</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openHostPinModal('customize')" class="px-3 py-1.5 rounded-lg bg-navyCard hover:bg-navyBase border border-white/15 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition" title="Host Settings & Live Sync">
+          <i class="fa-solid fa-lock text-cyanPop" id="host-lock-icon"></i>
+          <span class="hidden sm:inline">Host Login</span>
+        </button>
+        <a href="#rsvp" class="px-3.5 py-1.5 rounded-lg bg-hotMagenta hover:bg-pink-500 text-white text-xs sm:text-sm font-bold shadow-neon-pink transition">
+          RSVP Now
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header id="top" class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4">
+    <div class="max-w-5xl mx-auto text-center">
+
+      <!-- Top Badge -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navyBase/90 border border-streetYellow/40 text-streetYellow text-xs font-bold tracking-widest uppercase mb-8 shadow-neon-yellow">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Official Invite &bull; Merged Birthday Bash</span>
+      </div>
+
+      <!-- Interactive Directional Street Signpost Graphic -->
+      <div class="relative max-w-md mx-auto mb-10 select-none">
+        <!-- Vertical Pole -->
+        <div class="w-3 h-44 bg-gradient-to-b from-slate-400 via-slate-600 to-slate-800 mx-auto rounded-t-full shadow-lg relative">
+          <!-- Finial Cap -->
+          <div class="w-5 h-5 rounded-full bg-streetYellow border-2 border-midnight -ml-1 -mt-2 shadow-neon-yellow"></div>
+        </div>
+
+        <!-- Sign 1: 18TH STREET (Pointing Left - Glowing Blue) -->
+        <button onclick="scrollToZone('zone-18')" class="group absolute top-4 left-1 sm:left-4 w-56 sm:w-64 transition-transform duration-300 hover:-translate-x-2 focus:outline-none">
+          <div class="sign-left bg-gradient-to-r from-blue-400 to-cyanPop p-[2px] rounded-r-lg shadow-neon-blue">
+            <div class="sign-left bg-navyBase group-hover:bg-navyCard px-5 py-2.5 rounded-r-lg flex items-center justify-between transition">
+              <span class="text-cyanPop font-bold text-sm"><i class="fa-solid fa-arrow-left"></i></span>
+              <div class="text-right">
+                <span class="block font-street text-xl sm:text-2xl tracking-wider text-blue-200 drop-shadow-[0_0_10px_rgba(59,130,246,0.95)] leading-none">18TH STREET</span>
+                <span class="block text-[10px] font-bold uppercase tracking-widest text-cyanPop mt-0.5">Wings &bull; Fries &bull; Sweets</span>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <!-- Sign 2: 19TH STREET (Pointing Right - Glowing Red) -->
+        <button onclick="scrollToZone('zone-19')" class="group absolute top-20 right-1 sm:right-4 w-56 sm:w-64 transition-transform duration-300 hover:translate-x-2 focus:outline-none">
+          <div class="sign-right bg-gradient-to-r from-red-500 to-rose-400 p-[2px] rounded-l-lg shadow-neon-red">
+            <div class="sign-right bg-midnight group-hover:bg-navyCard px-5 py-2.5 rounded-l-lg flex items-center justify-between transition">
+              <div class="text-left">
+                <span class="block font-street text-xl sm:text-2xl tracking-wider text-red-200 drop-shadow-[0_0_10px_rgba(239,68,68,0.95)] leading-none">19TH STREET</span>
+                <span class="block text-[10px] font-bold uppercase tracking-widest text-red-400 mt-0.5">DJ &bull; Cocktails &bull; Bar</span>
+              </div>
+              <span class="text-red-400 font-bold text-sm"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Signpost Base -->
+        <div class="w-24 h-3 bg-slate-700/80 mx-auto rounded-full border border-white/10"></div>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="font-street text-5xl sm:text-7xl md:text-8xl tracking-wide uppercase leading-[1.0] text-white mb-2">
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-hotMagenta via-streetYellow to-cyanPop">Grown-Ish</span>
+      </h1>
+      <p class="font-display font-bold uppercase tracking-[0.22em] text-sm sm:text-lg text-streetYellow mb-4">
+        &ldquo;Fresh Fits, Bad Decisions&rdquo;
+      </p>
+      <p class="font-street text-xl sm:text-2xl tracking-wider uppercase text-slate-300 mb-3">
+        18th &amp; 19th Street &bull; The Merged Birthday Bash
+      </p>
+
+      <!-- Co-Hosts Subtitle -->
+      <p class="text-lg sm:text-2xl font-display font-semibold text-slate-200 mb-3">
+        Hosted by <span id="display-host1" class="text-streetYellow font-bold">Shanelle</span> &amp; <span id="display-host2" class="text-cyanPop font-bold">Yachmi</span>
+      </p>
+      <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-400 mb-8">
+        Two milestones. One block. Pull up for loud music, free signature cocktails, a DIY loaded fries &amp; wings spread, sweets bar, and pure energy all night.
+      </p>
+
+      <!-- Live Countdown Timer -->
+      <div class="max-w-xl mx-auto mb-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3">Countdown to Block Turn-Up</p>
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-4">
+          <div class="glass-card rounded-2xl p-3 sm:p-4 border-t-2 border-t-hotMagenta">
+            <span id="cd-days" class="block font-street text-3xl sm:text-5xl text-white tracking-wider">00</span>
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Days</span>
+          </div>
+          <div class="glass-card rounded-2xl p-3 sm:p-4 border-t-2 border-t-streetYellow">
+            <span id="cd-hours" class="block font-street text-3xl sm:text-5xl text-streetYellow tracking-wider">00</span>
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Hours</span>
+          </div>
+          <div class="glass-card rounded-2xl p-3 sm:p-4 border-t-2 border-t-cyanPop">
+            <span id="cd-mins" class="block font-street text-3xl sm:text-5xl text-cyanPop tracking-wider">00</span>
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Mins</span>
+          </div>
+          <div class="glass-card rounded-2xl p-3 sm:p-4 border-t-2 border-t-neonPurple">
+            <span id="cd-secs" class="block font-street text-3xl sm:text-5xl text-neonPurple tracking-wider">00</span>
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Secs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a href="#rsvp" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-hotMagenta to-neonPurple hover:opacity-95 text-white font-display font-bold text-base tracking-wide shadow-neon-pink flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-ticket"></i>
+          <span>RSVP Now &amp; Pick Your Drinks</span>
+        </a>
+        <a href="#photodump" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-navyCard hover:bg-navyBase border border-streetYellow/40 text-streetYellow font-display font-bold text-base tracking-wide flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-camera-retro"></i>
+          <span>Live Photo/Video Dump</span>
+        </a>
+        <a href="#zones" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-navyCard hover:bg-navyBase border border-cyanPop/40 text-cyanPop font-display font-bold text-base tracking-wide flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-map-signs"></i>
+          <span>Explore the Block</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Crosswalk Divider -->
+  <div class="crosswalk-stripes w-full my-2"></div>
+
+  <!-- SECTION 2: EVENT DETAILS & LOCATION -->
+  <section id="details" class="py-14 sm:py-20 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-cyanPop">The Logistics</span>
+        <h2 class="font-street text-3xl sm:text-5xl uppercase tracking-wide text-white mt-1">When, Where &amp; What to Wear</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+        <!-- Date & Time Card -->
+        <div class="glass-card rounded-2xl p-6 border-l-4 border-l-streetYellow flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-streetYellow/15 text-streetYellow flex items-center justify-center text-xl mb-4">
+              <i class="fa-regular fa-calendar-check"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-1">Date &amp; Time</h3>
+            <p id="display-date" class="text-streetYellow font-semibold text-base">Saturday, March 6, 2027</p>
+            <p id="display-time" class="text-slate-300 text-sm mt-1">7:00 PM – Late (Don't miss the early batch cocktails!)</p>
+            <p id="display-arrival" class="text-xs text-cyanPop font-medium mt-2">Doors &amp; Arrival: 7:00 PM &bull; DJ Sets On: 8:30 PM</p>
+          </div>
+          <button onclick="downloadICS()" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-streetYellow hover:text-midnight border border-white/15 text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-calendar-plus"></i> Add to Calendar
+          </button>
+        </div>
+
+        <!-- Venue & Location Card -->
+        <div class="glass-card rounded-2xl p-6 border-l-4 border-l-cyanPop flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-cyanPop/15 text-cyanPop flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-1">The Venue &amp; Entry</h3>
+            <p id="display-venue" class="text-cyanPop font-semibold text-base">Kingston, Jamaica (Venue Locked Soon)</p>
+            <p id="display-address" class="text-slate-300 text-sm mt-1">Exact drop pin shared with confirmed RSVPs &amp; updated right here.</p>
+            <p id="display-parking" class="text-xs text-slate-300 mt-2"><i class="fa-solid fa-car text-streetYellow mr-1"></i> Parking &amp; Gate Note: Pull up and check in at the front gate/signpost.</p>
+          </div>
+          <button onclick="copyInviteDetails()" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-cyanPop hover:text-midnight border border-white/15 text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy"></i> Copy Invite &amp; Address
+          </button>
+        </div>
+
+        <!-- Dress Code & Door Perks Card -->
+        <div class="glass-card rounded-2xl p-6 border-l-4 border-l-hotMagenta flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-hotMagenta/15 text-hotMagenta flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-shirt"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-1">Dress Code &amp; Inspo</h3>
+            <p class="text-hotMagenta font-semibold text-base">Streetwear / Bold &amp; Chic</p>
+            <p id="display-dresscode" class="text-slate-300 text-sm mt-1">
+              Black &amp; Navy encouraged—bring the drip. <span class="text-red-400 font-bold">Please do NOT wear red or blue!</span>
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <a id="pinterest-men-link" href="https://www.pinterest.com/search/pins/?q=men%20streetwear%20outfit%20inspo%20black%20chic" target="_blank" rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-white flex items-center gap-1.5 transition">
+                <i class="fa-brands fa-pinterest text-red-400"></i> Men's Inspo
+              </a>
+              <a id="pinterest-women-link" href="https://www.pinterest.com/search/pins/?q=women%20streetwear%20outfit%20inspo%20black%20chic" target="_blank" rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-white flex items-center gap-1.5 transition">
+                <i class="fa-brands fa-pinterest text-red-400"></i> Women's Inspo
+              </a>
+            </div>
+          </div>
+          <div class="mt-5 py-2 px-3 rounded-xl bg-white/5 border border-white/15 text-center text-xs font-semibold text-slate-200">
+            <i class="fa-solid fa-ban text-red-400 mr-1"></i> No Red &bull; No Blue &bull; Fresh Fits Only
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Caution Tape Divider -->
+  <div class="caution-tape h-3 w-full opacity-80"></div>
+
+  <!-- SECTION 3: THE TWO ENDS OF THE BLOCK (PARTY ZONES) -->
+  <section id="zones" class="py-14 sm:py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-streetYellow">Room Layout &amp; Menu</span>
+        <h2 class="font-street text-3xl sm:text-5xl uppercase tracking-wide text-white mt-1">The Two Ends of the Block</h2>
+        <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mt-2">
+          Follow the center street signs to either side of the room—one end feeds you, the other end keeps the cups full and the bass heavy.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- LEFT SIDE: 18TH STREET (FOOD & SWEETS ZONE - GLOWING BLUE) -->
+        <div id="zone-18" class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-blue-400/70 shadow-neon-blue relative overflow-hidden">
+          <!-- Directional Header -->
+          <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+            <div class="sign-left bg-blue-600 text-white px-5 py-2 rounded-r-lg inline-flex items-center gap-2.5 shadow-neon-blue">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span class="font-street text-2xl tracking-wider text-blue-100 drop-shadow-[0_0_8px_rgba(147,197,253,0.9)]">18TH STREET</span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-300 text-xs font-bold uppercase tracking-wider">
+              Food &amp; Sweets Zone
+            </span>
+          </div>
+
+          <!-- Free Finger Food -->
+          <div class="mb-7">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-8 h-8 rounded-lg bg-streetYellow/20 text-streetYellow flex items-center justify-center">
+                <i class="fa-solid fa-drumstick-bite"></i>
+              </span>
+              <h3 class="font-display font-bold text-xl text-white">Free Finger Food Spread</h3>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-xl bg-midnight/70 border border-white/10">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-white text-sm sm:text-base">Chicken Wings</span>
+                  <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-streetYellow/20 text-streetYellow">Free</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">Flavours: <span class="text-white font-medium">BBQ</span> / <span class="text-white font-medium">Fried</span> / <span class="text-white font-medium">Jerk</span>.</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-midnight/70 border border-white/10">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-white text-sm sm:text-base">Pasta Cups</span>
+                  <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-streetYellow/20 text-streetYellow">Free</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">Savory street-style pasta served hot in grab-and-go cups.</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-gradient-to-r from-navyBase to-midnight border border-blue-400/40">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-cyanPop text-sm sm:text-base"><i class="fa-solid fa-fire mr-1"></i> DIY Loaded Fries Bar</span>
+                  <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-blue-500/20 text-blue-200">Build Your Own</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                  We serve the fries &amp; you load them how you want: <span class="text-white font-medium">ketchup, cheese, mayo, bacon bits, chicken bites &amp; pepper.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sweets Bar -->
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-8 h-8 rounded-lg bg-neonPurple/20 text-neonPurple flex items-center justify-center">
+                <i class="fa-solid fa-cookie-bite"></i>
+              </span>
+              <h3 class="font-display font-bold text-xl text-white">The Sweets Bar</h3>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+              <div class="p-3 rounded-xl bg-midnight/70 border border-white/10">
+                <i class="fa-solid fa-candy-cane text-neonPurple text-lg mb-1"></i>
+                <p class="text-xs font-bold text-white">Candy</p>
+              </div>
+              <div class="p-3 rounded-xl bg-midnight/70 border border-white/10">
+                <i class="fa-solid fa-cube text-streetYellow text-lg mb-1"></i>
+                <p class="text-xs font-bold text-white">Chocolate</p>
+              </div>
+              <div class="p-3 rounded-xl bg-midnight/70 border border-white/10">
+                <i class="fa-solid fa-ring text-hotMagenta text-lg mb-1"></i>
+                <p class="text-xs font-bold text-white">Donuts</p>
+              </div>
+              <div class="p-3 rounded-xl bg-midnight/70 border border-white/10">
+                <i class="fa-solid fa-cookie text-cyanPop text-lg mb-1"></i>
+                <p class="text-xs font-bold text-white">Cookies</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE: 19TH STREET (DJ, DANCE FLOOR & BAR ZONE - GLOWING RED) -->
+        <div id="zone-19" class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-red-500/70 shadow-neon-red relative overflow-hidden">
+          <!-- Directional Header -->
+          <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+            <span class="px-3 py-1 rounded-full bg-red-500/20 border border-red-400/40 text-red-300 text-xs font-bold uppercase tracking-wider">
+              DJ &amp; Bar Zone
+            </span>
+            <div class="sign-right bg-red-600 text-white px-5 py-2 rounded-l-lg inline-flex items-center gap-2.5 shadow-neon-red">
+              <span class="font-street text-2xl tracking-wider text-red-100 drop-shadow-[0_0_8px_rgba(252,165,165,0.95)]">19TH STREET</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+
+          <!-- Live DJ Banner -->
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-red-500/15 via-neonPurple/15 to-midnight border border-red-400/35 mb-6 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-red-500 text-white flex items-center justify-center text-2xl shrink-0 shadow-neon-red">
+              <i class="fa-solid fa-headphones-simple"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-white">Live DJ &amp; High-Energy Dance Floor</h3>
+              <p class="text-xs sm:text-sm text-slate-300">Non-stop Dancehall, Afrobeats, Soca, Hip-Hop &amp; throwbacks. Drop your song requests in the RSVP below!</p>
+            </div>
+          </div>
+
+          <!-- Free Batch Cocktails -->
+          <div class="mb-6">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-red-500/20 text-red-400 flex items-center justify-center">
+                  <i class="fa-solid fa-martini-glass-citrus"></i>
+                </span>
+                <h3 class="font-display font-bold text-xl text-white">Free Batch Cocktails</h3>
+              </div>
+              <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">On The House</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-xl bg-midnight/75 border border-white/10 flex items-start gap-3">
+                <span class="w-2.5 h-10 rounded-full bg-lime-400 shrink-0 mt-0.5"></span>
+                <div>
+                  <p class="font-bold text-sm text-white">Margarita</p>
+                  <p class="text-xs text-slate-400">Tequila &bull; Triple Sec &bull; Lime Juice</p>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-midnight/75 border border-white/10 flex items-start gap-3">
+                <span class="w-2.5 h-10 rounded-full bg-streetYellow shrink-0 mt-0.5"></span>
+                <div>
+                  <p class="font-bold text-sm text-white">Mango Tree</p>
+                  <p class="text-xs text-slate-400">Vodka &bull; Mango Puree &bull; Pineapple Juice &bull; Lemon</p>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-midnight/75 border border-white/10 flex items-start gap-3">
+                <span class="w-2.5 h-10 rounded-full bg-neonPurple shrink-0 mt-0.5"></span>
+                <div>
+                  <p class="font-bold text-sm text-white">Purple Rain</p>
+                  <p class="text-xs text-slate-400">Vodka &bull; Cranberry Juice &bull; Blue Curacao &bull; Sour Mix / Lime Juice</p>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-midnight/75 border border-pink-400/30 flex items-start gap-3">
+                <span class="w-2.5 h-10 rounded-full bg-pink-400 shrink-0 mt-0.5"></span>
+                <div>
+                  <p class="font-bold text-sm text-pink-300">Legally Blonde</p>
+                  <p class="text-xs text-slate-400">Vodka &bull; Malibu &bull; Cranberry Juice &bull; Lime Juice &bull; Sprite</p>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-midnight/75 border border-blue-400/30 flex items-start gap-3">
+                <span class="w-2.5 h-10 rounded-full bg-blue-400 shrink-0 mt-0.5"></span>
+                <div>
+                  <p class="font-bold text-sm text-blue-300">Code Blue</p>
+                  <p class="text-xs text-slate-400">Blue Raspberry Syrup &bull; Vodka &bull; Blue Curacao &bull; Lemonade</p>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-midnight/75 border border-red-400/30 flex items-start gap-3">
+                <span class="w-2.5 h-10 rounded-full bg-red-500 shrink-0 mt-0.5"></span>
+                <div>
+                  <p class="font-bold text-sm text-red-300">Code Red</p>
+                  <p class="text-xs text-slate-400">Cherry Syrup &bull; Vodka &bull; Cranberry Juice &bull; Lime Juice</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cash Bar Price Menu -->
+          <div class="p-4 rounded-2xl bg-midnight/90 border border-streetYellow/40">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-display font-bold text-base text-streetYellow flex items-center gap-2">
+                <i class="fa-solid fa-beer-mug-empty"></i> Cash Bar Price Menu
+              </h4>
+              <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-streetYellow/20 text-streetYellow">Cash &amp; Transfer</span>
+            </div>
+            <div class="divide-y divide-white/10 text-xs sm:text-sm">
+              <div class="py-1.5 flex items-center justify-between">
+                <span class="text-slate-200 font-medium">Rum Stripe Flavoured Beer</span>
+                <span class="font-bold text-streetYellow">$350 each</span>
+              </div>
+              <div class="py-1.5 flex items-center justify-between">
+                <span class="text-slate-200 font-medium">Smirnoff Ice</span>
+                <span class="text-xs font-semibold text-slate-400">Ask at Bar</span>
+              </div>
+              <div class="py-1.5 flex items-center justify-between">
+                <span class="text-slate-200 font-medium">Sodas</span>
+                <span class="font-bold text-streetYellow">$200</span>
+              </div>
+              <div class="py-1.5 flex items-center justify-between">
+                <span class="text-slate-200 font-medium">Pepsi</span>
+                <span class="font-bold text-streetYellow">$150</span>
+              </div>
+              <div class="py-1.5 flex items-center justify-between">
+                <span class="text-slate-200 font-medium">Water</span>
+                <span class="font-bold text-emerald-400">FREE</span>
+              </div>
+              <div class="py-1.5 flex items-center justify-between">
+                <span class="text-slate-200 font-medium">Caprisuns</span>
+                <span class="font-bold text-streetYellow">$100</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Caution Tape Divider -->
+  <div class="caution-tape h-3 w-full opacity-80"></div>
+
+  <!-- SECTION 3.5: LIVE PHOTO & VIDEO DUMP -->
+  <section id="photodump" class="py-14 sm:py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-streetYellow">All Night Long &bull; Live Feed</span>
+          <h2 class="font-street text-3xl sm:text-5xl uppercase tracking-wide text-white mt-1">Live Photo &amp; Video Dump</h2>
+          <p class="text-slate-400 text-sm sm:text-base max-w-2xl mt-1.5">
+            Snap pics and record clips all night—upload straight here so everyone sees them live, then save or download whatever you want as the night winds down.
+          </p>
+        </div>
+        <a id="shared-album-link" href="#" target="_blank" rel="noopener noreferrer"
+          class="hidden px-4 py-2.5 rounded-xl bg-navyCard hover:bg-navyBase border border-cyanPop/40 text-cyanPop text-xs font-bold uppercase tracking-wider items-center gap-2 self-start md:self-auto">
+          <i class="fa-solid fa-folder-open"></i> Open Shared Drive/Album
+        </a>
+      </div>
+
+      <!-- Upload Drop Card -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7 border border-streetYellow/35 mb-8">
+        <form id="media-upload-form" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+          <div class="lg:col-span-3">
+            <label for="media-uploader" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Your Name <span class="text-hotMagenta">*</span>
+            </label>
+            <input type="text" id="media-uploader" required placeholder="Who took the shot?"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-midnight/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-streetYellow" />
+          </div>
+
+          <div class="lg:col-span-3">
+            <label for="media-caption" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Caption / Moment
+            </label>
+            <input type="text" id="media-caption" placeholder="e.g., 19th St shots going crazy"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-midnight/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyanPop" />
+          </div>
+
+          <div class="lg:col-span-4">
+            <label for="media-files" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Select Photos or Videos <span class="text-hotMagenta">*</span>
+            </label>
+            <input type="file" id="media-files" accept="image/*,video/*" multiple required
+              class="w-full px-3 py-2 rounded-xl bg-midnight/90 border border-dashed border-streetYellow/50 text-xs text-slate-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-streetYellow file:text-midnight file:font-bold file:text-xs hover:file:brightness-105 cursor-pointer" />
+          </div>
+
+          <div class="lg:col-span-2">
+            <button type="submit" id="media-upload-btn"
+              class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-hotMagenta to-streetYellow hover:brightness-105 text-midnight font-display font-bold text-sm uppercase tracking-wider shadow-neon-pink transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Post Live</span>
+            </button>
+          </div>
+        </form>
+        <p id="media-upload-hint" class="text-[11px] text-slate-400 mt-2.5">
+          <i class="fa-solid fa-circle-info text-cyanPop mr-1"></i>
+          Photos &amp; short clips appear live for everyone below. Tip: keep video clips under ~15–20 seconds for instant live sync, and tap <span class="text-white font-semibold">Save / Download</span> on any post to keep it on your phone.
+        </p>
+      </div>
+
+      <!-- Filter Bar + Live Media Grid -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div class="flex items-center gap-2">
+          <button onclick="setMediaFilter('all')" id="filter-media-all"
+            class="px-3.5 py-1.5 rounded-xl bg-streetYellow text-midnight text-xs font-bold uppercase tracking-wider transition">
+            All (<span id="media-count-all">0</span>)
+          </button>
+          <button onclick="setMediaFilter('image')" id="filter-media-image"
+            class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-bold uppercase tracking-wider transition">
+            Photos (<span id="media-count-image">0</span>)
+          </button>
+          <button onclick="setMediaFilter('video')" id="filter-media-video"
+            class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-bold uppercase tracking-wider transition">
+            Videos (<span id="media-count-video">0</span>)
+          </button>
+        </div>
+        <span class="text-xs text-slate-400">Live updates enabled for everyone on the block</span>
+      </div>
+
+      <div id="media-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-400 text-sm">
+          No photos or videos dropped yet—be the first to post to the Live Dump!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Crosswalk Divider -->
+  <div class="crosswalk-stripes w-full my-2"></div>
+
+  <!-- SECTION 4: INTERACTIVE RSVP & GUEST WALL / HOST DASHBOARD -->
+  <section id="rsvp" class="py-14 sm:py-20 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-hotMagenta">Lock In Your Spot</span>
+        <h2 class="font-street text-3xl sm:text-5xl uppercase tracking-wide text-white mt-1">RSVP &amp; Block Guest Wall</h2>
+        <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mt-2">
+          Let us know if you're pulling up, request a plus-one if needed, share any dietary notes, and pick your top 2 cocktails so we mix enough batches for the crew.
+        </p>
+      </div>
+
+      <!-- Guest RSVP & Plus-One Status Lookup Box -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border border-cyanPop/35 mb-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display font-bold text-sm sm:text-base text-white flex items-center gap-2">
+              <i class="fa-solid fa-magnifying-glass text-cyanPop"></i>
+              <span>Check My RSVP &amp; Plus-One Approval Status</span>
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">Type your name to see your RSVP status and whether your plus-one request is Pending, Approved, or Not Approved.</p>
+          </div>
+          <div class="flex items-center gap-2 w-full md:w-auto">
+            <input type="text" id="lookup-name-input" placeholder="Enter your name..."
+              class="flex-1 md:w-60 px-3.5 py-2 rounded-xl bg-midnight border border-white/15 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyanPop" />
+            <button type="button" onclick="checkGuestStatus()"
+              class="px-4 py-2 rounded-xl bg-cyanPop hover:bg-cyan-300 text-midnight font-display font-bold text-xs uppercase tracking-wider transition shrink-0">
+              Check Status
+            </button>
+          </div>
+        </div>
+        <div id="lookup-result-box" class="hidden mt-3 pt-3 border-t border-white/10 text-xs sm:text-sm"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- RSVP FORM (7 cols) -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 border border-white/15">
+          <form id="rsvp-form" name="grown-ish-rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-5">
+            <input type="hidden" name="form-name" value="grown-ish-rsvp" />
+            <p class="hidden"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+            <!-- Full Name -->
+            <div>
+              <label for="guest-name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                Your Name / Nickname <span class="text-hotMagenta">*</span>
+              </label>
+              <input type="text" id="guest-name" name="name" required placeholder="e.g., Marcus / Kay"
+                class="w-full px-4 py-3 rounded-xl bg-midnight/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyanPop transition" />
+            </div>
+
+            <!-- Attendance Status -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                Are You Pulling Up? <span class="text-hotMagenta">*</span>
+              </label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="attendance" value="yes" checked class="peer sr-only" />
+                  <div class="p-3.5 rounded-xl bg-midnight/80 border border-white/15 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/15 text-center transition">
+                    <span class="block text-lg mb-0.5">🔥</span>
+                    <span class="font-display font-bold text-sm text-white">I'm Pulling Up</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="attendance" value="no" class="peer sr-only" />
+                  <div class="p-3.5 rounded-xl bg-midnight/80 border border-white/15 peer-checked:border-hotMagenta peer-checked:bg-hotMagenta/15 text-center transition">
+                    <span class="block text-lg mb-0.5">😢</span>
+                    <span class="font-display font-bold text-sm text-white">Can't Make It</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Plus-One Request Section -->
+            <div id="guest-count-wrapper" class="p-4 rounded-2xl bg-midnight/75 border border-white/10 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <label for="plus-one-toggle" class="flex items-center gap-2.5 cursor-pointer select-none">
+                  <input type="checkbox" id="plus-one-toggle" class="w-4 h-4 accent-streetYellow rounded" />
+                  <span class="text-xs sm:text-sm font-bold text-white">Request a Plus-One</span>
+                </label>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-streetYellow/20 text-streetYellow">Subject to Approval</span>
+              </div>
+              <p class="text-xs text-slate-400">
+                Plus-ones are <span class="text-white font-medium">not guaranteed</span>—submit a request below and the hosts will let you know if it's approved.
+              </p>
+
+              <div id="plus-one-fields" class="hidden pt-2 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="plusone-firstname" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">First Name <span class="text-hotMagenta">*</span></label>
+                  <input type="text" id="plusone-firstname" name="plusone_firstname" placeholder="First name only is fine"
+                    class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-streetYellow" />
+                </div>
+                <div>
+                  <label for="plusone-age" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Age <span class="text-hotMagenta">*</span></label>
+                  <input type="number" id="plusone-age" name="plusone_age" min="1" max="120" placeholder="e.g., 19"
+                    class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-streetYellow" />
+                </div>
+                <div>
+                  <label for="plusone-gender" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Gender <span class="text-hotMagenta">*</span></label>
+                  <input type="text" id="plusone-gender" name="plusone_gender" placeholder="e.g., Female / Male / Non-binary"
+                    class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-streetYellow" />
+                </div>
+                <div>
+                  <label for="plusone-relation" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Relation to You <span class="text-hotMagenta">*</span></label>
+                  <select id="plusone-relation" name="plusone_relation" class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-streetYellow">
+                    <option value="">Select relation...</option>
+                    <option value="Sibling">Sibling</option>
+                    <option value="Cousin">Cousin</option>
+                    <option value="Friend">Friend</option>
+                    <option value="Boyfriend/Girlfriend">Boyfriend/Girlfriend</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top 2 Cocktail Picks -->
+            <div id="cocktail-picks-wrapper">
+              <div class="flex items-center justify-between mb-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                  Pick Your Top 2 Cocktails <span class="text-cyanPop">(Helps Us Batch!)</span>
+                </label>
+                <span id="cocktail-counter" class="text-xs font-bold text-streetYellow">0 / 2 selected</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5" id="cocktail-checkboxes">
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="cocktails" value="Margarita" class="cocktail-cb peer sr-only" />
+                  <div class="p-2.5 rounded-xl bg-midnight/80 border border-white/15 peer-checked:border-lime-400 peer-checked:bg-lime-400/15 text-xs sm:text-sm font-medium text-slate-200 peer-checked:text-white flex items-center gap-2 transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-lime-400 shrink-0"></span>
+                    <span>Margarita</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="cocktails" value="Mango Tree" class="cocktail-cb peer sr-only" />
+                  <div class="p-2.5 rounded-xl bg-midnight/80 border border-white/15 peer-checked:border-streetYellow peer-checked:bg-streetYellow/15 text-xs sm:text-sm font-medium text-slate-200 peer-checked:text-white flex items-center gap-2 transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-streetYellow shrink-0"></span>
+                    <span>Mango Tree</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="cocktails" value="Purple Rain" class="cocktail-cb peer sr-only" />
+                  <div class="p-2.5 rounded-xl bg-midnight/80 border border-white/15 peer-checked:border-neonPurple peer-checked:bg-neonPurple/15 text-xs sm:text-sm font-medium text-slate-200 peer-checked:text-white flex items-center gap-2 transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-neonPurple shrink-0"></span>
+                    <span>Purple Rain</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="cocktails" value="Legally Blonde" class="cocktail-cb peer sr-only" />
+                  <div class="p-2.5 rounded-xl bg-midnight/80 border border-white/15 peer-checked:border-pink-400 peer-checked:bg-pink-400/15 text-xs sm:text-sm font-medium text-slate-200 peer-checked:text-white flex items-center gap-2 transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-pink-400 shrink-0"></span>
+                    <span>Legally Blonde</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="cocktails" value="Code Blue" class="cocktail-cb peer sr-only" />
+                  <div class="p-2.5 rounded-xl bg-midnight/80 border border-white/15 peer-checked:border-blue-400 peer-checked:bg-blue-400/15 text-xs sm:text-sm font-medium text-slate-200 peer-checked:text-white flex items-center gap-2 transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-400 shrink-0"></span>
+                    <span>Code Blue</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="cocktails" value="Code Red" class="cocktail-cb peer sr-only" />
+                  <div class="p-2.5 rounded-xl bg-midnight/80 border border-white/15 peer-checked:border-red-500 peer-checked:bg-red-500/15 text-xs sm:text-sm font-medium text-slate-200 peer-checked:text-white flex items-center gap-2 transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
+                    <span>Code Red</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Song Request / Dietary Notes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="guest-dietary" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                  Allergies / Dietary Notes <span class="text-slate-500 font-normal">(Optional)</span>
+                </label>
+                <input type="text" id="guest-dietary" name="dietary" placeholder="e.g., No nuts, no pork, dairy-free"
+                  class="w-full px-4 py-3 rounded-xl bg-midnight/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-streetYellow transition text-sm" />
+              </div>
+              <div>
+                <label for="guest-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                  Song Request for the DJ
+                </label>
+                <input type="text" id="guest-notes" name="song_request" placeholder="e.g., Play Vybz Kartel / Afrobeats"
+                  class="w-full px-4 py-3 rounded-xl bg-midnight/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyanPop transition text-sm" />
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="rsvp-submit-btn" class="w-full py-4 rounded-xl bg-gradient-to-r from-streetYellow via-amber-400 to-streetYellow hover:brightness-105 text-midnight font-display font-bold text-base uppercase tracking-wider shadow-neon-yellow transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Send My RSVP</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- LIVE GUEST WALL & HOST DASHBOARD TABS (5 cols) -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 border border-white/15">
+          <!-- Tab Switcher -->
+          <div class="flex items-center justify-between gap-2 p-1 rounded-xl bg-midnight/90 border border-white/10 mb-5">
+            <button id="tab-guestwall" onclick="switchRightTab('wall')" class="flex-1 py-2 px-3 rounded-lg bg-navyBase text-white font-display font-bold text-xs sm:text-sm transition">
+              Who's Pulling Up (<span id="confirmed-headcount">0</span>)
+            </button>
+            <button id="tab-hostdash" onclick="switchRightTab('host')" class="flex-1 py-2 px-3 rounded-lg text-slate-400 hover:text-white font-display font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-lock text-streetYellow" id="tab-host-lock-icon"></i> Host Stats
+            </button>
+          </div>
+
+          <!-- VIEW 1: LIVE GUEST WALL -->
+          <div id="view-guestwall">
+            <div id="guest-list-container" class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+              <div class="text-center py-10 text-slate-400 text-sm">
+                <i class="fa-solid fa-spinner fa-spin text-cyanPop text-xl mb-2"></i>
+                <p>Loading the guest list...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW 2: HOST DASHBOARD (Cocktail Tally + Plus-One Requests + Export CSV) -->
+          <div id="view-hostdash" class="hidden space-y-4">
+            <!-- Quick Metrics -->
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2.5 rounded-xl bg-midnight/80 border border-emerald-500/30">
+                <span id="stat-going" class="block font-street text-2xl text-emerald-400">0</span>
+                <span class="text-[10px] font-bold uppercase text-slate-400">Confirmed</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-midnight/80 border border-streetYellow/30">
+                <span id="stat-plusone-req" class="block font-street text-2xl text-streetYellow">0</span>
+                <span class="text-[10px] font-bold uppercase text-slate-400">+1 Requests</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-midnight/80 border border-cyanPop/30">
+                <span id="stat-responses" class="block font-street text-2xl text-cyanPop">0</span>
+                <span class="text-[10px] font-bold uppercase text-slate-400">RSVPs</span>
+              </div>
+            </div>
+
+            <!-- Plus-One Requests Review -->
+            <div class="p-3.5 rounded-2xl bg-midnight/80 border border-streetYellow/30">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-streetYellow mb-2 flex items-center justify-between">
+                <span>Plus-One Requests</span>
+                <i class="fa-solid fa-user-plus"></i>
+              </h4>
+              <div id="plusone-requests-list" class="space-y-2 max-h-36 overflow-y-auto text-xs">
+                <p class="text-slate-500 italic">No plus-one requests yet.</p>
+              </div>
+            </div>
+
+            <!-- Cocktail Demand Tally -->
+            <div class="p-3.5 rounded-2xl bg-midnight/80 border border-white/10">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-cyanPop mb-2.5 flex items-center justify-between">
+                <span>Cocktail Batch Demand</span>
+                <i class="fa-solid fa-martini-glass"></i>
+              </h4>
+              <div id="cocktail-tally-list" class="space-y-2 text-xs">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Song Requests & Dietary Notes -->
+            <div class="p-3.5 rounded-2xl bg-midnight/80 border border-white/10">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-hotMagenta mb-2 flex items-center justify-between">
+                <span>Song Requests &amp; Dietary Notes</span>
+                <i class="fa-solid fa-music"></i>
+              </h4>
+              <div id="host-notes-list" class="space-y-2 max-h-32 overflow-y-auto text-xs">
+                <p class="text-slate-500 italic">No song requests or notes yet.</p>
+              </div>
+            </div>
+
+            <!-- Export CSV Button -->
+            <button type="button" onclick="exportGuestsCSV()" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-streetYellow hover:text-midnight text-white text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-file-csv"></i> Export Guest List (CSV)
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-8 px-4 text-center text-xs text-slate-500">
+    <p class="font-display font-bold text-slate-300">GROWN-ISH &bull; 18TH &amp; 19TH STREET BIRTHDAY BASH</p>
+    <p class="mt-1">&ldquo;Fresh Fits, Bad Decisions&rdquo; &bull; Hosted by Shanelle &amp; Yachmi</p>
+  </footer>
+
+  <!-- HOST LOGIN PIN MODAL -->
+  <div id="host-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-card border-streetYellow/50 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+        <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-streetYellow"></i> Host Login
+        </h3>
+        <button onclick="closeHostPinModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-300 mb-4">
+        Enter the Host PIN for <span class="text-streetYellow font-bold">Shanelle &amp; Yachmi</span> to approve/decline +1 requests, view stats, or edit event details.
+      </p>
+      <form id="host-pin-form" class="space-y-4">
+        <div>
+          <label for="host-pin-input" class="block text-xs font-bold uppercase text-slate-300 mb-1">Host PIN</label>
+          <input type="password" id="host-pin-input" inputmode="numeric" maxlength="12" required placeholder="Default PIN: 1819"
+            class="w-full px-4 py-3 rounded-xl bg-midnight border border-white/15 text-white text-center tracking-widest font-bold text-lg focus:outline-none focus:border-streetYellow" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-streetYellow hover:brightness-105 text-midnight font-display font-bold text-sm uppercase tracking-wider shadow-neon-yellow transition">
+          Unlock Host Controls
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CUSTOMIZE EVENT MODAL (So Nellie can update Host Names, Date, Venue, Signature Drinks anytime) -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-card border-cyanPop/40 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
+        <h3 class="font-display font-bold text-xl text-white flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-cyanPop"></i> Customize Party Details
+        </h3>
+        <button onclick="closeCustomizeModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="customize-form" class="space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Host 1 (Turning 19)</label>
+            <input type="text" id="edit-host1" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Host 2 (Turning 18)</label>
+            <input type="text" id="edit-host2" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Event Date &amp; Time</label>
+            <input type="datetime-local" id="edit-datetime" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Display Time Text</label>
+            <input type="text" id="edit-timetext" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Arrival &amp; DJ Schedule Note</label>
+            <input type="text" id="edit-arrival" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Parking &amp; Gate/Entry Note</label>
+            <input type="text" id="edit-parking" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white text-xs" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Venue Name</label>
+          <input type="text" id="edit-venue" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Venue Address / Directions Note</label>
+          <input type="text" id="edit-address" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Men's Outfit Inspo (Pinterest URL)</label>
+            <input type="url" id="edit-pin-men" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Women's Outfit Inspo (Pinterest URL)</label>
+            <input type="url" id="edit-pin-women" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white text-xs" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Shared Photo/Video Album URL (Optional)</label>
+            <input type="url" id="edit-album-url" placeholder="https://photos.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">RSVP Webhook URL (Optional)</label>
+            <input type="url" id="edit-webhook-url" placeholder="https://hooks.zapier.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white text-xs" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/10">
+          <div>
+            <label class="block text-xs font-bold uppercase text-streetYellow mb-1">Host Login PIN</label>
+            <input type="text" id="edit-host-pin" maxlength="12" placeholder="1819" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-streetYellow/40 text-white text-xs font-bold" />
+          </div>
+          <div class="flex items-end">
+            <button type="button" onclick="logoutHost()" class="w-full py-2.5 px-3 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 text-xs font-bold uppercase tracking-wider transition">
+              Lock Host Session
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-midnight/90 border border-cyanPop/40 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-bold uppercase text-cyanPop">Netlify Forms (Built-In &amp; Free)</label>
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Active on Netlify</span>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            Every RSVP &amp; +1 request automatically saves to your Netlify dashboard (<span class="text-white font-semibold">Site &rarr; Forms &rarr; grown-ish-rsvp</span>) with zero external database setup.
+          </p>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeCustomizeModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-semibold">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-cyanPop hover:bg-cyan-300 text-midnight font-display font-bold">Save Updates</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- App Logic (Zero Firebase — Pure Browser + Netlify Forms) -->
+  <script>
+    const COCKTAIL_NAMES = [
+      "Margarita",
+      "Mango Tree",
+      "Purple Rain",
+      "Legally Blonde",
+      "Code Blue",
+      "Code Red"
+    ];
+
+    // Default Event Configuration
+    const defaultEventConfig = {
+      host1: "Shanelle",
+      host2: "Yachmi",
+      hostPin: "1819",
+      targetISO: "2027-03-06T19:00",
+      timeText: "7:00 PM – Late (Don't miss the early batch cocktails!)",
+      arrivalText: "Doors & Arrival: 7:00 PM • DJ Sets On: 8:30 PM",
+      parkingText: "Parking & Gate Note: Pull up and check in at the front gate/signpost.",
+      venue: "Kingston, Jamaica (Venue Locked Soon)",
+      address: "Exact drop pin shared with confirmed RSVPs & updated right here.",
+      pinMen: "https://www.pinterest.com/search/pins/?q=men%20streetwear%20outfit%20inspo%20black%20chic",
+      pinWomen: "https://www.pinterest.com/search/pins/?q=women%20streetwear%20outfit%20inspo%20black%20chic",
+      sharedAlbumUrl: "",
+      webhookUrl: ""
+    };
+
+    let eventConfig = { ...defaultEventConfig };
+    let rsvpList = [];
+    let mediaList = [];
+    let currentMediaFilter = 'all';
+    let isHostUnlocked = sessionStorage.getItem('grownish_host_unlocked') === 'true';
+    let pendingHostAction = null;
+
+    function loadLocalState() {
+      try {
+        const savedCfg = localStorage.getItem('grownish_event_config');
+        if (savedCfg) eventConfig = { ...defaultEventConfig, ...JSON.parse(savedCfg) };
+
+        const savedRsvps = localStorage.getItem('grownish_rsvps');
+        if (savedRsvps) {
+          rsvpList = JSON.parse(savedRsvps);
+        } else {
+          seedDemoGuests();
+        }
+
+        const savedMedia = localStorage.getItem('grownish_media');
+        if (savedMedia) mediaList = JSON.parse(savedMedia);
+      } catch (err) {
+        console.warn("Local storage load warning:", err);
+        seedDemoGuests();
+      }
+      renderGuestWallAndStats();
+      renderMediaGallery();
+    }
+
+    function saveLocalRsvps() {
+      try {
+        localStorage.setItem('grownish_rsvps', JSON.stringify(rsvpList));
+      } catch (err) {
+        console.warn("Could not persist RSVPs locally:", err);
+      }
+    }
+
+    function saveLocalMedia() {
+      try {
+        localStorage.setItem('grownish_media', JSON.stringify(mediaList));
+      } catch (err) {
+        console.warn("Media storage full in browser:", err);
+      }
+    }
+
+    function updateHostLockIcons() {
+      const topIcon = document.getElementById('host-lock-icon');
+      const tabIcon = document.getElementById('tab-host-lock-icon');
+      if (topIcon) {
+        topIcon.className = isHostUnlocked ? "fa-solid fa-lock-open text-emerald-400" : "fa-solid fa-lock text-cyanPop";
+      }
+      if (tabIcon) {
+        tabIcon.className = isHostUnlocked ? "fa-solid fa-chart-pie text-streetYellow" : "fa-solid fa-lock text-streetYellow";
+      }
+    }
+
+    window.openHostPinModal = function(actionAfterUnlock) {
+      if (isHostUnlocked) {
+        if (actionAfterUnlock === 'customize') openCustomizeModal();
+        if (actionAfterUnlock === 'hosttab') switchRightTab('host', true);
+        return;
+      }
+      pendingHostAction = actionAfterUnlock;
+      document.getElementById('host-pin-input').value = '';
+      const modal = document.getElementById('host-pin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('host-pin-input').focus(), 50);
+    };
+
+    window.closeHostPinModal = function() {
+      const modal = document.getElementById('host-pin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.logoutHost = function() {
+      isHostUnlocked = false;
+      sessionStorage.removeItem('grownish_host_unlocked');
+      updateHostLockIcons();
+      closeCustomizeModal();
+      switchRightTab('wall', true);
+      showToast("Host controls locked.");
+    };
+
+    document.getElementById('host-pin-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = (document.getElementById('host-pin-input').value || '').trim();
+      const expectedPin = String(eventConfig.hostPin || '1819').trim();
+      if (entered === expectedPin) {
+        isHostUnlocked = true;
+        sessionStorage.setItem('grownish_host_unlocked', 'true');
+        updateHostLockIcons();
+        closeHostPinModal();
+        showToast("Host controls unlocked!");
+        if (pendingHostAction === 'customize') openCustomizeModal();
+        if (pendingHostAction === 'hosttab') switchRightTab('host', true);
+        pendingHostAction = null;
+      } else {
+        showToast("Incorrect Host PIN (default is 1819).", true);
+      }
+    });
+
+    function seedDemoGuests() {
+      rsvpList = [
+        {
+          id: "demo-1",
+          name: "Shanelle & Yachmi (Hosts)",
+          attendance: "yes",
+          plusOneRequest: null,
+          cocktails: ["Mango Tree", "Legally Blonde"],
+          dietary: "",
+          notes: "Bringing the vibes & fresh fits—no red or blue!",
+          createdAt: Date.now() - 100000
+        }
+      ];
+      saveLocalRsvps();
+    }
+
+    // Apply Event Config to DOM
+    function applyEventConfigToUI() {
+      document.getElementById('display-host1').textContent = eventConfig.host1;
+      document.getElementById('display-host2').textContent = eventConfig.host2;
+      document.getElementById('display-time').textContent = eventConfig.timeText;
+      document.getElementById('display-arrival').textContent = eventConfig.arrivalText || defaultEventConfig.arrivalText;
+      document.getElementById('display-parking').innerHTML = `<i class="fa-solid fa-car text-streetYellow mr-1"></i> ${escapeHTML(eventConfig.parkingText || defaultEventConfig.parkingText)}`;
+      document.getElementById('display-venue').textContent = eventConfig.venue;
+      document.getElementById('display-address').textContent = eventConfig.address;
+
+      const menLink = document.getElementById('pinterest-men-link');
+      const womenLink = document.getElementById('pinterest-women-link');
+      if (menLink && eventConfig.pinMen) menLink.href = eventConfig.pinMen;
+      if (womenLink && eventConfig.pinWomen) womenLink.href = eventConfig.pinWomen;
+
+      const albumBtn = document.getElementById('shared-album-link');
+      if (albumBtn) {
+        if (eventConfig.sharedAlbumUrl && eventConfig.sharedAlbumUrl.trim()) {
+          albumBtn.href = eventConfig.sharedAlbumUrl.trim();
+          albumBtn.classList.remove('hidden');
+          albumBtn.classList.add('inline-flex');
+        } else {
+          albumBtn.classList.add('hidden');
+          albumBtn.classList.remove('inline-flex');
+        }
+      }
+
+      const dt = new Date(eventConfig.targetISO);
+      if (!isNaN(dt.getTime())) {
+        const formatted = dt.toLocaleDateString('en-US', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+        document.getElementById('display-date').textContent = formatted;
+      }
+    }
+
+    // Countdown Timer Loop
+    function updateCountdown() {
+      const target = new Date(eventConfig.targetISO).getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    // Guest RSVP & Plus-One Status Lookup
+    window.checkGuestStatus = function() {
+      const queryName = (document.getElementById('lookup-name-input').value || '').trim().toLowerCase();
+      const resultBox = document.getElementById('lookup-result-box');
+      if (!queryName) {
+        showToast("Enter your name to check your RSVP & +1 status.", true);
+        return;
+      }
+
+      const matches = rsvpList.filter(g => (g.name || '').toLowerCase().includes(queryName));
+      resultBox.classList.remove('hidden');
+
+      if (matches.length === 0) {
+        resultBox.innerHTML = `<p class="text-slate-300">No RSVP found matching <span class="text-white font-bold">"${escapeHTML(queryName)}"</span>. Submit the form below to get on the list!</p>`;
+        return;
+      }
+
+      resultBox.innerHTML = matches.map(m => {
+        const goingBadge = m.attendance === 'yes'
+          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Confirmed Pulling Up</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-white/10 text-slate-300 text-xs font-semibold">Marked Can't Make It</span>`;
+
+        let plusOneText = `<span class="text-slate-400">No plus-one requested.</span>`;
+        if (m.plusOneRequest && m.plusOneRequest.firstName) {
+          const st = m.plusOneRequest.status || 'pending';
+          if (st === 'approved') {
+            plusOneText = `<span class="text-emerald-300 font-bold">Plus-One (${escapeHTML(m.plusOneRequest.firstName)}) is APPROVED ✅</span>`;
+          } else if (st === 'declined') {
+            plusOneText = `<span class="text-red-300 font-semibold">Plus-One (${escapeHTML(m.plusOneRequest.firstName)}) was NOT approved this round.</span>`;
+          } else {
+            plusOneText = `<span class="text-streetYellow font-bold">Plus-One (${escapeHTML(m.plusOneRequest.firstName)}) is PENDING host review ⏳</span>`;
+          }
+        }
+
+        return `
+          <div class="p-3 rounded-xl bg-midnight/80 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-white">${escapeHTML(m.name)}</p>
+              <p class="text-xs mt-0.5">${plusOneText}</p>
+            </div>
+            <div>${goingBadge}</div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    // Live Photo & Video Dump Helpers
+    window.setMediaFilter = function(filterType) {
+      currentMediaFilter = filterType;
+      ['all', 'image', 'video'].forEach(t => {
+        const btn = document.getElementById(`filter-media-${t}`);
+        if (!btn) return;
+        if (t === filterType) {
+          btn.className = "px-3.5 py-1.5 rounded-xl bg-streetYellow text-midnight text-xs font-bold uppercase tracking-wider transition";
+        } else {
+          btn.className = "px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-bold uppercase tracking-wider transition";
+        }
+      });
+      renderMediaGallery();
+    };
+
+    function fileToDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('media-upload-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const uploader = document.getElementById('media-uploader').value.trim();
+      const caption = document.getElementById('media-caption').value.trim();
+      const files = Array.from(document.getElementById('media-files').files || []);
+
+      if (!uploader || files.length === 0) return;
+
+      const btn = document.getElementById('media-upload-btn');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Uploading...</span>`;
+
+      let addedCount = 0;
+      for (const file of files) {
+        const isVideo = file.type.startsWith('video/');
+        const maxBytes = isVideo ? 5000000 : 2500000;
+        if (file.size > maxBytes) {
+          showToast(`Skipped "${file.name}" — please pick a slightly smaller photo/clip.`, true);
+          continue;
+        }
+
+        try {
+          const dataUrl = await fileToDataURL(file);
+          const item = {
+            id: 'media-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            uploader,
+            caption,
+            mediaType: isVideo ? 'video' : 'image',
+            fileName: file.name,
+            dataUrl,
+            createdAt: Date.now() + addedCount
+          };
+
+          mediaList.unshift(item);
+          addedCount += 1;
+        } catch (err) {
+          console.error("File upload error:", err);
+          showToast(`Could not process ${file.name}.`, true);
+        }
+      }
+
+      if (addedCount > 0) {
+        saveLocalMedia();
+        renderMediaGallery();
+        e.target.reset();
+        showToast(`Posted ${addedCount} item${addedCount > 1 ? 's' : ''} to the Live Dump!`);
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i><span>Post Live</span>`;
+    });
+
+    window.deleteMediaItem = function(id) {
+      mediaList = mediaList.filter(m => m.id !== id);
+      saveLocalMedia();
+      renderMediaGallery();
+      showToast("Removed from Live Dump.");
+    };
+
+    function renderMediaGallery() {
+      const grid = document.getElementById('media-gallery-grid');
+      const allCount = mediaList.length;
+      const imgCount = mediaList.filter(m => m.mediaType === 'image').length;
+      const vidCount = mediaList.filter(m => m.mediaType === 'video').length;
+
+      document.getElementById('media-count-all').textContent = allCount;
+      document.getElementById('media-count-image').textContent = imgCount;
+      document.getElementById('media-count-video').textContent = vidCount;
+
+      const filtered = currentMediaFilter === 'all'
+        ? mediaList
+        : mediaList.filter(m => m.mediaType === currentMediaFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-400 text-sm">
+            No ${currentMediaFilter === 'all' ? 'photos or videos' : currentMediaFilter + 's'} in this view yet.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const mediaEl = item.mediaType === 'video'
+          ? `<video src="${item.dataUrl}" controls playsinline class="w-full h-60 object-cover bg-black"></video>`
+          : `<img src="${item.dataUrl}" alt="${escapeHTML(item.caption || item.fileName || 'Party photo')}" class="w-full h-60 object-cover bg-black" />`;
+
+        const safeFileName = escapeHTML(item.fileName || (item.mediaType === 'video' ? 'grown-ish-clip.mp4' : 'grown-ish-photo.jpg'));
+
+        return `
+          <div class="glass-card rounded-2xl overflow-hidden border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="relative">
+                ${mediaEl}
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-midnight/85 text-streetYellow border border-streetYellow/30">
+                  ${item.mediaType === 'video' ? '<i class="fa-solid fa-video mr-1"></i>Video' : '<i class="fa-solid fa-image mr-1"></i>Photo'}
+                </span>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display font-bold text-sm text-white">${escapeHTML(item.uploader)}</span>
+                  <span class="text-[11px] text-slate-400">${item.createdAt ? new Date(item.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}</span>
+                </div>
+                ${item.caption ? `<p class="text-xs text-slate-300 mt-1.5">${escapeHTML(item.caption)}</p>` : ''}
+              </div>
+            </div>
+            <div class="px-4 pb-4 pt-1 flex items-center justify-between gap-2">
+              <a href="${item.dataUrl}" download="${safeFileName}"
+                class="flex-1 py-2 px-3 rounded-xl bg-cyanPop/15 hover:bg-cyanPop text-cyanPop hover:text-midnight border border-cyanPop/40 text-xs font-bold uppercase tracking-wider text-center transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-download"></i> Save / Download
+              </a>
+              <button type="button" onclick="deleteMediaItem('${item.id}')" title="Delete item"
+                class="py-2 px-3 rounded-xl bg-white/5 hover:bg-red-500/25 text-slate-400 hover:text-red-300 border border-white/10 text-xs transition">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Host: Approve or Decline a Plus-One Request
+    window.setPlusOneStatus = function(rsvpId, status) {
+      const target = rsvpList.find(r => r.id === rsvpId);
+      if (!target || !target.plusOneRequest) return;
+
+      target.plusOneRequest = { ...target.plusOneRequest, status };
+      saveLocalRsvps();
+      renderGuestWallAndStats();
+      showToast(status === 'approved' ? `Approved ${target.plusOneRequest.firstName} as +1!` : `Marked ${target.plusOneRequest.firstName}'s +1 as not approved.`);
+    };
+
+    // Render Guest Wall + Host Dashboard Stats
+    function renderGuestWallAndStats() {
+      const guestContainer = document.getElementById('guest-list-container');
+      const tallyContainer = document.getElementById('cocktail-tally-list');
+      const notesContainer = document.getElementById('host-notes-list');
+      const plusOneContainer = document.getElementById('plusone-requests-list');
+
+      let confirmedHeadcount = 0;
+      let plusOneRequestCount = 0;
+      const cocktailCounts = {};
+      COCKTAIL_NAMES.forEach(c => { cocktailCounts[c] = 0; });
+      const notesItems = [];
+      const plusOneItems = [];
+
+      rsvpList.forEach(item => {
+        if (item.attendance === 'yes') {
+          const hasApprovedPlusOne = item.plusOneRequest && item.plusOneRequest.status === 'approved';
+          const partySize = 1 + (hasApprovedPlusOne ? 1 : 0);
+          confirmedHeadcount += partySize;
+
+          if (Array.isArray(item.cocktails)) {
+            item.cocktails.forEach(c => {
+              cocktailCounts[c] = (cocktailCounts[c] || 0) + partySize;
+            });
+          }
+        }
+
+        if (item.attendance === 'yes' && item.plusOneRequest && item.plusOneRequest.firstName) {
+          plusOneRequestCount += 1;
+          plusOneItems.push({ id: item.id, hostName: item.name, req: item.plusOneRequest });
+        }
+
+        if ((item.notes && item.notes.trim()) || (item.dietary && item.dietary.trim())) {
+          notesItems.push({
+            name: item.name,
+            dietary: (item.dietary || '').trim(),
+            note: (item.notes || '').trim(),
+            going: item.attendance === 'yes'
+          });
+        }
+      });
+
+      document.getElementById('confirmed-headcount').textContent = confirmedHeadcount;
+      document.getElementById('stat-going').textContent = confirmedHeadcount;
+      document.getElementById('stat-plusone-req').textContent = plusOneRequestCount;
+      document.getElementById('stat-responses').textContent = rsvpList.length;
+
+      // Render Plus-One Requests in Host Stats
+      if (plusOneItems.length === 0) {
+        plusOneContainer.innerHTML = `<p class="text-slate-500 italic">No plus-one requests yet.</p>`;
+      } else {
+        plusOneContainer.innerHTML = plusOneItems.map(p => {
+          const status = p.req.status || 'pending';
+          const statusColor = status === 'approved'
+            ? 'text-emerald-300 bg-emerald-500/20 border-emerald-500/30'
+            : status === 'declined'
+              ? 'text-red-300 bg-red-500/20 border-red-500/30'
+              : 'text-streetYellow bg-streetYellow/20 border-streetYellow/30';
+
+          return `
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-white">${escapeHTML(p.req.firstName)} <span class="text-slate-400 font-normal">(with ${escapeHTML(p.hostName)})</span></span>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${statusColor}">${status}</span>
+              </div>
+              <p class="text-[11px] text-slate-300 mt-1">
+                Age: <span class="text-white font-semibold">${escapeHTML(String(p.req.age || '-'))}</span> &bull;
+                Gender: <span class="text-white font-semibold">${escapeHTML(p.req.gender || '-')}</span> &bull;
+                Relation: <span class="text-cyanPop font-semibold">${escapeHTML(p.req.relation || '-')}</span>
+              </p>
+              <div class="flex items-center gap-2 mt-2">
+                <button onclick="setPlusOneStatus('${p.id}', 'approved')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold uppercase transition">
+                  Approve +1
+                </button>
+                <button onclick="setPlusOneStatus('${p.id}', 'declined')" class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-red-300 border border-red-500/40 text-[10px] font-bold uppercase transition">
+                  Decline
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Guest Wall Cards
+      if (rsvpList.length === 0) {
+        guestContainer.innerHTML = `<p class="text-center text-slate-400 text-sm py-8">Be the first on the block to RSVP!</p>`;
+      } else {
+        guestContainer.innerHTML = rsvpList.map(g => {
+          const isGoing = g.attendance === 'yes';
+          const req = (isGoing && g.plusOneRequest && g.plusOneRequest.firstName) ? g.plusOneRequest : null;
+
+          let plusOneBadge = '';
+          if (req) {
+            if (req.status === 'approved') {
+              plusOneBadge = `<span class="px-2 py-0.5 rounded-full bg-cyanPop/20 text-cyanPop text-[11px] font-bold">+1 ${escapeHTML(req.firstName)} (Approved)</span>`;
+            } else if (req.status === 'declined') {
+              plusOneBadge = `<span class="px-2 py-0.5 rounded-full bg-white/10 text-slate-400 text-[11px]">+1 ${escapeHTML(req.firstName)} (Not Approved)</span>`;
+            } else {
+              plusOneBadge = `<span class="px-2 py-0.5 rounded-full bg-streetYellow/20 text-streetYellow text-[11px] font-bold">+1 ${escapeHTML(req.firstName)} (Pending)</span>`;
+            }
+          }
+
+          const mainBadge = isGoing
+            ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">Pulling Up</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-white/10 text-slate-400 text-[11px] font-semibold">Can't Make It</span>`;
+
+          const drinksHtml = (isGoing && g.cocktails && g.cocktails.length)
+            ? `<div class="flex flex-wrap gap-1 mt-1.5">${g.cocktails.map(d => `<span class="text-[10px] px-2 py-0.5 rounded bg-navyBase border border-cyanPop/30 text-cyanPop">${escapeHTML(d)}</span>`).join('')}</div>`
+            : '';
+
+          const noteHtml = g.notes
+            ? `<p class="text-xs text-slate-300 mt-1.5 italic">"${escapeHTML(g.notes)}"</p>`
+            : '';
+
+          return `
+            <div class="p-3.5 rounded-2xl bg-midnight/85 border border-white/10">
+              <div class="flex items-center justify-between flex-wrap gap-1.5">
+                <span class="font-display font-bold text-sm text-white">${escapeHTML(g.name)}</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${mainBadge}
+                  ${plusOneBadge}
+                </div>
+              </div>
+              ${drinksHtml}
+              ${noteHtml}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Cocktail Demand Bars
+      const maxVotes = Math.max(1, ...Object.values(cocktailCounts));
+      tallyContainer.innerHTML = Object.entries(cocktailCounts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([drink, count]) => {
+          const pct = Math.round((count / maxVotes) * 100);
+          return `
+            <div>
+              <div class="flex justify-between text-slate-200 font-medium mb-1">
+                <span>${escapeHTML(drink)}</span>
+                <span class="text-streetYellow font-bold">${count}</span>
+              </div>
+              <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-cyanPop to-hotMagenta rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+    // Handle RSVP Form Submission (Posts straight to Netlify Forms + saves locally)
+    document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('guest-name');
+      const name = nameInput.value.trim();
+      if (!name) return;
+
+      const attendance = document.querySelector('input[name="attendance"]:checked').value;
+      const wantsPlusOne = attendance === 'yes' && document.getElementById('plus-one-toggle').checked;
+
+      let plusOneRequest = null;
+      if (wantsPlusOne) {
+        const firstName = document.getElementById('plusone-firstname').value.trim();
+        const age = document.getElementById('plusone-age').value.trim();
+        const gender = document.getElementById('plusone-gender').value.trim();
+        const relation = document.getElementById('plusone-relation').value;
+
+        if (!firstName || !age || !gender || !relation) {
+          showToast("Please fill in First Name, Age, Gender & Relation for your +1 request!", true);
+          return;
+        }
+
+        plusOneRequest = {
+          firstName,
+          age,
+          gender,
+          relation,
+          status: "pending"
+        };
+      }
+
+      const cocktails = attendance === 'yes'
+        ? Array.from(document.querySelectorAll('.cocktail-cb:checked')).map(cb => cb.value)
+        : [];
+      const dietary = document.getElementById('guest-dietary').value.trim();
+      const notes = document.getElementById('guest-notes').value.trim();
+
+      const btn = document.getElementById('rsvp-submit-btn');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Locking In...</span>`;
+
+      const payload = {
+        name,
+        attendance,
+        plusOneRequest,
+        cocktails,
+        dietary,
+        notes,
+        createdAt: Date.now()
+      };
+
+      try {
+        // Submit directly to Netlify Forms so every guest response appears in your Netlify dashboard
+        const formData = new URLSearchParams();
+        formData.append('form-name', 'grown-ish-rsvp');
+        formData.append('name', name);
+        formData.append('attendance', attendance === 'yes' ? 'Pulling Up' : "Can't Make It");
+        formData.append('plusone_requested', plusOneRequest ? 'Yes' : 'No');
+        formData.append('plusone_firstname', plusOneRequest ? plusOneRequest.firstName : '');
+        formData.append('plusone_age', plusOneRequest ? plusOneRequest.age : '');
+        formData.append('plusone_gender', plusOneRequest ? plusOneRequest.gender : '');
+        formData.append('plusone_relation', plusOneRequest ? plusOneRequest.relation : '');
+        formData.append('cocktails', cocktails.join(', '));
+        formData.append('dietary', dietary);
+        formData.append('song_request', notes);
+
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formData.toString()
+        }).catch(err => console.warn("Netlify form post skipped (local preview):", err));
+
+        rsvpList.unshift({ id: 'local-' + Date.now(), ...payload });
+        saveLocalRsvps();
+        renderGuestWallAndStats();
+
+        if (eventConfig.webhookUrl && eventConfig.webhookUrl.trim()) {
+          fetch(eventConfig.webhookUrl.trim(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ event: 'Grown-Ish RSVP', ...payload })
+          }).catch(err => console.warn("Webhook dispatch skipped/failed:", err));
+        }
+
+        e.target.reset();
+        updateCocktailSelectionUI();
+        toggleAttendanceFields();
+        togglePlusOneFields();
+        showToast(
+          attendance === 'yes'
+            ? (plusOneRequest ? `RSVP sent + ${plusOneRequest.firstName}'s +1 request is pending host approval!` : `Locked in! See you on the block, ${name}!`)
+            : `Got it, ${name}—we'll miss you!`
+        );
+      } catch (err) {
+        console.error(err);
+        showToast("Couldn't save right now—try again!", true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i><span>Send My RSVP</span>`;
+      }
+    });
+
+    // Limit cocktail selection to max 2
+    function updateCocktailSelectionUI() {
+      const checkboxes = document.querySelectorAll('.cocktail-cb');
+      const checked = Array.from(checkboxes).filter(cb => cb.checked);
+      document.getElementById('cocktail-counter').textContent = `${checked.length} / 2 selected`;
+
+      checkboxes.forEach(cb => {
+        if (!cb.checked && checked.length >= 2) {
+          cb.disabled = true;
+          cb.parentElement.classList.add('opacity-45', 'pointer-events-none');
+        } else {
+          cb.disabled = false;
+          cb.parentElement.classList.remove('opacity-45', 'pointer-events-none');
+        }
+      });
+    }
+
+    document.querySelectorAll('.cocktail-cb').forEach(cb => {
+      cb.addEventListener('change', updateCocktailSelectionUI);
+    });
+
+    // Toggle Plus-One Request inputs
+    function togglePlusOneFields() {
+      const checked = document.getElementById('plus-one-toggle').checked;
+      const fields = document.getElementById('plus-one-fields');
+      if (checked) {
+        fields.classList.remove('hidden');
+      } else {
+        fields.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('plus-one-toggle').addEventListener('change', togglePlusOneFields);
+
+    // Hide plus-one & cocktails if "Can't Make It" is selected
+    function toggleAttendanceFields() {
+      const val = document.querySelector('input[name="attendance"]:checked').value;
+      const show = val === 'yes';
+      document.getElementById('guest-count-wrapper').style.display = show ? 'block' : 'none';
+      document.getElementById('cocktail-picks-wrapper').style.display = show ? 'block' : 'none';
+    }
+
+    document.querySelectorAll('input[name="attendance"]').forEach(r => {
+      r.addEventListener('change', toggleAttendanceFields);
+    });
+
+    // Customize Modal Handlers
+    window.openCustomizeModal = function() {
+      if (!isHostUnlocked) {
+        openHostPinModal('customize');
+        return;
+      }
+      document.getElementById('edit-host1').value = eventConfig.host1;
+      document.getElementById('edit-host2').value = eventConfig.host2;
+      document.getElementById('edit-datetime').value = eventConfig.targetISO;
+      document.getElementById('edit-timetext').value = eventConfig.timeText;
+      document.getElementById('edit-arrival').value = eventConfig.arrivalText || defaultEventConfig.arrivalText;
+      document.getElementById('edit-parking').value = eventConfig.parkingText || defaultEventConfig.parkingText;
+      document.getElementById('edit-venue').value = eventConfig.venue;
+      document.getElementById('edit-address').value = eventConfig.address;
+      document.getElementById('edit-pin-men').value = eventConfig.pinMen || defaultEventConfig.pinMen;
+      document.getElementById('edit-pin-women').value = eventConfig.pinWomen || defaultEventConfig.pinWomen;
+      document.getElementById('edit-album-url').value = eventConfig.sharedAlbumUrl || '';
+      document.getElementById('edit-webhook-url').value = eventConfig.webhookUrl || '';
+      document.getElementById('edit-host-pin').value = eventConfig.hostPin || '1819';
+      updateHostLockIcons();
+
+      const modal = document.getElementById('customize-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeCustomizeModal = function() {
+      const modal = document.getElementById('customize-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    document.getElementById('customize-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      eventConfig = {
+        host1: document.getElementById('edit-host1').value.trim() || "Shanelle",
+        host2: document.getElementById('edit-host2').value.trim() || "Yachmi",
+        hostPin: document.getElementById('edit-host-pin').value.trim() || "1819",
+        targetISO: document.getElementById('edit-datetime').value || defaultEventConfig.targetISO,
+        timeText: document.getElementById('edit-timetext').value.trim() || defaultEventConfig.timeText,
+        arrivalText: document.getElementById('edit-arrival').value.trim() || defaultEventConfig.arrivalText,
+        parkingText: document.getElementById('edit-parking').value.trim() || defaultEventConfig.parkingText,
+        venue: document.getElementById('edit-venue').value.trim() || defaultEventConfig.venue,
+        address: document.getElementById('edit-address').value.trim() || defaultEventConfig.address,
+        pinMen: document.getElementById('edit-pin-men').value.trim() || defaultEventConfig.pinMen,
+        pinWomen: document.getElementById('edit-pin-women').value.trim() || defaultEventConfig.pinWomen,
+        sharedAlbumUrl: document.getElementById('edit-album-url').value.trim(),
+        webhookUrl: document.getElementById('edit-webhook-url').value.trim()
+      };
+
+      try {
+        localStorage.setItem('grownish_event_config', JSON.stringify(eventConfig));
+      } catch (_) {}
+
+      applyEventConfigToUI();
+      updateCountdown();
+      renderGuestWallAndStats();
+      closeCustomizeModal();
+      showToast("Party details updated!");
+    });
+
+    // Helper: Switch Right Column Tabs
+    window.switchRightTab = function(tab, bypassPin = false) {
+      if (tab === 'host' && !isHostUnlocked && !bypassPin) {
+        openHostPinModal('hosttab');
+        return;
+      }
+      const wallBtn = document.getElementById('tab-guestwall');
+      const hostBtn = document.getElementById('tab-hostdash');
+      const wallView = document.getElementById('view-guestwall');
+      const hostView = document.getElementById('view-hostdash');
+
+      if (tab === 'wall') {
+        wallBtn.className = "flex-1 py-2 px-3 rounded-lg bg-navyBase text-white font-display font-bold text-xs sm:text-sm transition";
+        hostBtn.className = "flex-1 py-2 px-3 rounded-lg text-slate-400 hover:text-white font-display font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5";
+        wallView.classList.remove('hidden');
+        hostView.classList.add('hidden');
+      } else {
+        hostBtn.className = "flex-1 py-2 px-3 rounded-lg bg-navyBase text-white font-display font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5";
+        wallBtn.className = "flex-1 py-2 px-3 rounded-lg text-slate-400 hover:text-white font-display font-bold text-xs sm:text-sm transition";
+        hostView.classList.remove('hidden');
+        wallView.classList.add('hidden');
+      }
+    };
+
+    // Helper: Smooth scroll to zone
+    window.scrollToZone = function(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    // Helper: Copy Invite Details using execCommand fallback
+    window.copyInviteDetails = function() {
+      const text = `🎉 GROWN-ISH: 18TH & 19TH STREET BIRTHDAY BASH 🎉\n"Fresh Fits, Bad Decisions"\nHosted by ${eventConfig.host1} & ${eventConfig.host2}\n📅 ${document.getElementById('display-date').textContent} | ${eventConfig.timeText}\n📍 ${eventConfig.venue} — ${eventConfig.address}\n🚫 Dress Code: No Red or Blue! Fresh fits only.\n🔥 Free Cocktails, BBQ/Fried/Jerk Wings, Pasta Cups, DIY Loaded Fries, Sweets Bar & Live DJ!`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast("Invite details copied to clipboard!");
+      } catch (err) {
+        showToast("Unable to copy automatically.", true);
+      }
+      document.body.removeChild(ta);
+    };
+
+    // Helper: Download .ICS Calendar File
+    window.downloadICS = function() {
+      const start = new Date(eventConfig.targetISO);
+      const end = new Date(start.getTime() + 5 * 60 * 60 * 1000);
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Grown-Ish 18th & 19th Street Birthday Bash//EN",
+        "BEGIN:VEVENT",
+        `DTSTART:${fmt(start)}`,
+        `DTEND:${fmt(end)}`,
+        `SUMMARY:Grown-Ish: 18th & 19th Street Birthday Bash (${eventConfig.host1} & ${eventConfig.host2})`,
+        `LOCATION:${eventConfig.venue} - ${eventConfig.address}`,
+        "DESCRIPTION:Fresh Fits, Bad Decisions! No red or blue. Street-theme merged birthday bash with free cocktails, BBQ/Fried/Jerk wings, pasta cups, DIY loaded fries bar, sweets bar & live DJ.",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = "grown-ish-birthday-bash.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Calendar invite downloaded!");
+    };
+
+    // Helper: Export Guest List CSV
+    window.exportGuestsCSV = function() {
+      const headers = ["Name", "Status", "Plus-One Request", "Plus-One Details", "Plus-One Approval", "Cocktail Picks", "Allergies / Dietary", "Notes / Song Request"];
+      const rows = rsvpList.map(g => {
+        const req = g.plusOneRequest;
+        const details = req ? `${req.firstName || ''} | Age: ${req.age || ''} | ${req.gender || ''} | ${req.relation || ''}` : "";
+        return [
+          `"${(g.name || '').replace(/"/g, '""')}"`,
+          g.attendance === 'yes' ? "Pulling Up" : "Can't Make It",
+          req ? "Yes" : "No",
+          `"${details.replace(/"/g, '""')}"`,
+          req ? (req.status || "pending") : "",
+          `"${(g.cocktails || []).join(', ')}"`,
+          `"${(g.dietary || '').replace(/"/g, '""')}"`,
+          `"${(g.notes || '').replace(/"/g, '""')}"`
+        ];
+      });
+
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = "grown-ish-guest-list.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Guest list exported as CSV!");
+    };
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      const text = document.getElementById('toast-msg');
+
+      text.textContent = msg;
+      icon.innerHTML = isError
+        ? `<i class="fa-solid fa-circle-exclamation text-hotMagenta"></i>`
+        : `<i class="fa-solid fa-circle-check text-streetYellow"></i>`;
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Boot
+    loadLocalState();
+    updateHostLockIcons();
+    applyEventConfigToUI();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
